@@ -15,11 +15,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 $dataKontak[] = $baris;
 }
 
-/* echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>"; */
-
-
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -48,13 +43,17 @@ $pesan = is_string($_POST["pesan"] ?? null)
 ? trim($_POST["pesan"])
 : "";
 
-// Checkbox dapat mengirimkan lebih dari satu nilai.
-if (!is_array($minat)) {
-$minat = [];
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+
+if (is_array($minatInput)) {
+foreach ($minatInput as $pilihan) {
+if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+$minatValid[] = $pilihan;
+}
+}
 }
 
-  // Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-  $_SESSION["form_data"] = [
     if (strlen($nama) < 3 || strlen($nama) > 50) {
 $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
 }
@@ -69,6 +68,7 @@ $errors[] = "Semester harus berupa angka 1 sampai 14.";
 }
 
 $tanggalValid = false;
+
 if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
 $bagianTanggal = explode("-", $tanggal);
 $tanggalValid = checkdate(
@@ -94,22 +94,9 @@ if ($pesan === "" || strlen($pesan) > 300) {
 $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
-$minatInput = $_POST["minat"] ?? [];
-$minatValid = [];
-if (is_array($minatInput)) {
-foreach ($minatInput as $pilihan) {
-if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-$minatValid[] = $pilihan;
-}
-}
-}
 // Validasi topik yang diminati.
 if (count($minatValid) === 0) {
 $errors[] = "Pilih minimal satu topik yang diminati.";
-
-  // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
-  header("Location: index.php#contact");
-  exit;
 }
 
 // P6: PHP dasar dan pemrograman sisi peladen
