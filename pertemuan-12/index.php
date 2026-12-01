@@ -1,7 +1,7 @@
 <?php
-
+session_start(); # P12
 require_once("fungsi.php");
-require_once("koneksi.php");
+require_once("koneksi.php"); # P11
 
 $sql = "SELECT * FROM tbl_kontak_2622500034";
 $hasil = mysqli_query($koneksi, $sql);
