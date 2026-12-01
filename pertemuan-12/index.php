@@ -94,6 +94,19 @@ if ($pesan === "" || strlen($pesan) > 300) {
 $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+if (is_array($minatInput)) {
+foreach ($minatInput as $pilihan) {
+if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+$minatValid[] = $pilihan;
+}
+}
+}
+// Validasi topik yang diminati.
+if (count($minatValid) === 0) {
+$errors[] = "Pilih minimal satu topik yang diminati.";
+
   // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
   header("Location: index.php#contact");
   exit;
