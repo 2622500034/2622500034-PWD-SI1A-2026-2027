@@ -30,9 +30,35 @@ FILTER_VALIDATE_INT,
 
 if ($idValid === false) {
 $pesanEdit = "ID data tidak valid.";
-} else {
-}
+} else { 
+  $sqlEdit = "SELECT * FROM tbl_kontak_2622500034 WHERE id = ?";
+  $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
 
+if (!$stmtEdit) {
+  $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+} else {
+  mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+  if (!mysqli_stmt_execute($stmtEdit)) {
+$pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+mysqli_stmt_close($stmtEdit);
+} else {
+$hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+if ($hasilEdit === false) {
+$pesanEdit = "Hasil pengambilan data gagal dibaca.";
+} else {
+  $dataEdit = mysqli_fetch_assoc($hasilEdit);
+if ($dataEdit === null) {
+$pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+} else {
+$pesanEdit = "Data berhasil ditemukan.";
+}
+mysqli_free_result($hasilEdit);
+}
+}
+}
+}
 
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
