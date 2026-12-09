@@ -229,6 +229,10 @@ $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
+
 $nim = "2622500034";
 $namaMahasiswa = "Shella Madina";
 $programStudi = "SI";
