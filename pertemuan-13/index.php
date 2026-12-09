@@ -225,6 +225,10 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 $nim = "2622500034";
 $namaMahasiswa = "Shella Madina";
 $programStudi = "SI";
