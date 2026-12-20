@@ -75,7 +75,7 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
 if ($aksiForm === "update") {
  $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
  $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
- 
+
  if ($idUpdate === false) {
  $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
  $_SESSION["old_input"] = [];
@@ -85,46 +85,24 @@ if ($aksiForm === "update") {
  }
  }
 
+$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
-
-  $nama = is_string($_POST["nama"] ?? null)
-    ? trim($_POST["nama"])
-    : "";
-  
-  $email = is_string($_POST["email"] ?? null)
-    ? trim($_POST["email"])
-    : "";
-
-  $semesterForm = is_string($_POST["semester"] ?? null)
-    ? trim($_POST["semester"])
-    : "";
-  
-  $tanggal = is_string($_POST["tanggal"] ?? null)
-    ? trim($_POST["tanggal"])
-    : "";
-
-  $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-    ? trim($_POST["jenis_pesan"])
-    : "";
-
-  $prodi = is_string($_POST["prodi"] ?? null)
-    ? trim($_POST["prodi"])
-    : "";
-
-  $pesan = is_string($_POST["pesan"] ?? null)
-    ? trim($_POST["pesan"])
-    : "";
-
-    $minatInput = $_POST["minat"] ?? [];
-    $minatValid = [];
-
-    if (is_array($minatInput)) {
-      foreach ($minatInput as $pilihan) {
-        if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-          $minatValid[] = $pilihan;
-        }
-      }
-    }
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+if (is_array($minatInput)) {
+ foreach ($minatInput as $pilihan) {
+ if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+ $minatValid[] = $pilihan;
+ }
+ }
+}
+$minatValid = array_values(array_unique($minatValid));
 
     if (strlen($nama) < 3 || strlen($nama) > 50) {
       $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
