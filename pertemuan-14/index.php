@@ -183,18 +183,11 @@ $_SESSION["old_input"] = $oldInput;
 }
 
 mysqli_stmt_close($stmtUpdate);
-}
-
-}
-
-}
-
-}
-
 } else {
+$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+$_SESSION["old_input"] = $oldInput;
 }
-
-    
+}
     } else {
       $minat = implode(", ", $minatValid);
       $sqlInsert = "INSERT INTO tbl_kontak_2622500034
