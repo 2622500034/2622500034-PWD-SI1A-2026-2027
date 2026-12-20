@@ -142,7 +142,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 
 if ($stmtCek) {
  mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
- 
+
  if (mysqli_stmt_execute($stmtCek)) {
  $hasilCek = mysqli_stmt_get_result($stmtCek);
  $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
@@ -150,6 +150,17 @@ if ($stmtCek) {
  if ($hasilCek) mysqli_free_result($hasilCek);
  }
  mysqli_stmt_close($stmtCek);
+}
+
+if (!$recordAda) {
+ $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+ $_SESSION["old_input"] = $oldInput;
+} else {
+ $minat = implode(", ", $minatValid);
+ $sqlUpdate = "UPDATE tbl_kontak_2622500034 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+}
+
 }
 
 } else {
