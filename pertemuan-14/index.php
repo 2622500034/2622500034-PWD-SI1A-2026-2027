@@ -132,10 +132,13 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
     ];
 
     if (count($errors) > 0) {
-
       $_SESSION["form_errors"] = $errors;
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
+      } elseif ($aksiForm === "update") {
+} else {
+}
+
     
     } else {
       $minat = implode(", ", $minatValid);
