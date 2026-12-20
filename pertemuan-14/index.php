@@ -424,7 +424,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
  <input type="hidden" name="aksi" value="tambah" />
  <?php endif; ?>
  <p class="form-feedback"
- 
+
               <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
               <div class="form-group">
@@ -491,14 +491,12 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                   required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
               </div>
 
-              <?php if ($modeEdit): ?>
-                <p>
-                  Formulir edit sedang dalam tahap penyajian data.
-                  Penyimpanan perubahan akan diterapkan pada P14.
-                </p>
-              <?php else: ?>
-                  <button type="submit">Kirim</button>
-                  <button type="reset">Batal</button>
+              <?php if ($modeEdit && $recordDitemukan): ?>
+             <button type="submit">Simpan Perubahan</button>
+              <a href="index.php#contact">Batal</a>
+              <?php elseif (!$modeEdit): ?>
+               <button type="submit">Kirim</button>
+             <button type="reset">Batal</button>
               <?php endif; ?>
             </form>
 
