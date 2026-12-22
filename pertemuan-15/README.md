@@ -41,4 +41,28 @@ CRUD.
 **Catatan hasil pemeriksaan:**
 [Tuliskan hasil pemeriksaan aktual aplikasi P14.]
 **Status pemeriksaan:** [Berhasil]
+**Catatan kendala:** ["Tidak ada".]
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 15 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia]
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `db - p14 - db_pwd_nim.sql`: [Tersedia]
+- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia]
+**Hasil pemeriksaan layanan:**
+- Apache: [Berjalan]
+- MySQL: [Berjalan]
+**Alamat aplikasi P15:**
+`http://localhost/pwd/[direktori - proyek]/pertemuan - 15/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses/Tidak dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai/Tidak sesuai]
+- Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+[Tuliskan hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
 **Catatan kendala:** [Tuliskan kendala yang ditemukan atau "Tidak ada".]
