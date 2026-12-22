@@ -66,50 +66,47 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $idUpdate = null;
 
   if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
-}
-
-if ($aksiForm === "hapus") {
- $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
- $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
- if ($idHapus === false) {
- $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
- unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
- } else {
-
- $sqlDelete = "DELETE FROM tbl_kontak_2622500034 WHERE id = ?";
-$stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
-if (!$stmtDelete) {
- $_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."];
- unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
-} else {
- mysqli_stmt_bind_param($stmtDelete, "i", $idHapus);
- if (mysqli_stmt_execute($stmtDelete)) 
-  if (mysqli_stmt_affected_rows($stmtDelete) === 1) {
- $_SESSION["status_validasi"] = "Data berhasil dihapus.";
-
- unset($_SESSION["form_errors"], $_SESSION["old_input"]);
- } else {
- $_SESSION["form_errors"] = ["Data tidak ditemukan atau tidak ada data yang dihapus."];
- unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
- }
- 
- } else {
- $_SESSION["form_errors"] = ["Penghapusan data gagal dijalankan."];
- unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
- }
- mysqli_stmt_close($stmtDelete);
-
- }
- header("Location: index.php#contact");
- exit;
-}
-if ($aksiForm === "update") {
-
     $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
     $_SESSION["blokir_form"] = true;
     header("Location: index.php#contact");
     exit;
   }
+
+  if ($aksiForm === "hapus") {
+    $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+    $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+
+    if ($idHapus === false) {
+        $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    } else {
+    $sqlDelete = "DELETE FROM tbl_kontak_2622500034 WHERE id = ?";
+    $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
+
+    if (!$stmtDelete) {
+        $_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."];
+        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    } else {
+        mysqli_stmt_bind_param($stmtDelete, "i", $idHapus);
+
+    if (mysqli_stmt_execute($stmtDelete)) {
+    if (mysqli_stmt_affected_rows($stmtDelete) === 1) {
+        $_SESSION["status_validasi"] = "Data berhasil dihapus.";
+        unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+    } else {
+        $_SESSION["form_errors"] = ["Data tidak ditemukan atau tidak ada data yang dihapus."];
+        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    }
+    } else {
+        $_SESSION["form_errors"] = ["Penghapusan data gagal dijalankan."];
+        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    }
+    mysqli_stmt_close($stmtDelete);
+    }
+}
+    header("Location: index.php#contact");
+    exit;
+    }
 
   if ($aksiForm === "update") {
     $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
@@ -293,7 +290,6 @@ $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
 $hasOldInput = isset($_SESSION["old_input"]);
 $blokirForm = $_SESSION["blokir_form"] ?? false;
-# $blokirForm = true; (menarik)
 
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
@@ -313,7 +309,7 @@ $namaMahasiswa = "Shella Madina";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
 $semester = 1;
-$ipk = 4.00;
+$ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 
@@ -389,7 +385,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
   <main>
     <section id="home">
     <h2>Selamat Datang</h2>
-    <p>Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?=
+    <p>Halo, Saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?=
     bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahunAkademik); ?>.</p>
     
     <img src="../Fotoi.jpg" alt="Foto profil Nama Mahasiswa" width="200" />
@@ -407,7 +403,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       <p>Sisa semester hingga batas: <?= bersihkan($sisaSemester); ?></p>
       <p>Pemeriksaan rentang semester: <?= bersihkan($statusSemester); ?></p>
       <p>IPK: <?= number_format($ipk, 2, ',', '.'); ?></p>
-      <p>Catatan tambahan: <?= $catatanTambahan === null ? "Freestyle" : bersihkan($catatanTambahan);
+      <p>Catatan tambahan: <?= $catatanTambahan === null ? "Tidak dapat dipetakan" : bersihkan($catatanTambahan);
       ?></p>
 
       <h3>Target Belajar (Perulangan for)</h3>
@@ -430,7 +426,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               echo "Menggunakan perulangan for dan while.";
               break;
             default:
-              echo "Freestyle";
+              echo "Tidak dapat dipetakan";
               break;
           }
           echo "</li>";
@@ -584,7 +580,17 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               <?php if (count($dataKontak) > 0): ?>
               <?php foreach ($dataKontak as $data): ?>
               <section>
-                <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+              <div class="aksi-data">
+                <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+
+                <form action="index.php" method="post"
+                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                    <input type="hidden" name="aksi" value="hapus" />
+                    <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+                    <button class="btn-delete" type="submit">Delete</button>
+                </form>
+              </div>
+  
                 <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
                 <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
                 <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
@@ -607,8 +613,6 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
     <footer>
       <p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p>
     </footer>
-    <hr>
-    <a href="../">Kembali Ke Halaman Utama</a>
     <script src="script.js"></script>
   </body>
 
